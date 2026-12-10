@@ -43,6 +43,12 @@ Clonar el proyecto, crear una rama de trabajo, modificar el intervalo del LED Bl
    git push -u fork practica/led-blink-delay
    ```
 
+10. Después de sincronizar los cambios de la práctica, se regresó a la rama principal local:
+
+    ```powershell
+    git switch main
+    ```
+
 ## Estado inicial del LED
 
 En `main.c`, la macro `LED_HALF_PERIOD_MS` tiene el valor `1000`. El programa alterna el LED después de cada medio período: permanece 1000 ms encendido y 1000 ms apagado, para un ciclo completo de 2000 ms (0.5 Hz).
@@ -55,14 +61,13 @@ Como el docente no especificó un valor, se acordó usar **500 ms por estado**. 
 
 - Se revisó el cambio en `main.c` y `git diff --check` no reportó errores al respetar los finales de línea CRLF del archivo.
 - No se ejecutó una compilación: este entorno no tiene instalados CMake, Ninja ni el Pico SDK.
-- Los commits de la práctica incluyen `5332bd3` (cambio del LED y bitácora) y `8fffd2f` (actualización de la bitácora).
+- Los commits de la práctica incluyen `5332bd3` (cambio del LED y bitácora), `8fffd2f` (actualización del estado remoto) y `b9903e9` (registro del fork y del push exitoso).
 - El `push` al fork terminó con `branch 'practica/led-blink-delay' set up to track 'fork/practica/led-blink-delay'` y `Everything up-to-date`.
-- Se verificó el remoto `fork`: contiene `practica/led-blink-delay` en el commit `8fffd2f`.
+- Se verificó el remoto `fork`: contiene `practica/led-blink-delay` y la bitácora actualizada en `b9903e9`.
 
 ## Pendiente
 
 - Compilar desde el entorno configurado para Raspberry Pi Pico y, si está disponible, probar el parpadeo en la placa.
 - La rama está publicada en el fork personal; no se pudo publicar en el repositorio de referencia porque GitHub devolvió 403 por permisos.
-- Regresar a `main` al completar la actividad.
 
 > La rama publicada está en el fork personal; el repositorio original del docente no fue modificado.
