@@ -57,6 +57,15 @@ En `main.c`, la macro `LED_HALF_PERIOD_MS` tiene el valor `1000`. El programa al
 
 Como el docente no especificó un valor, se acordó usar **500 ms por estado**. En `main.c`, se cambió `LED_HALF_PERIOD_MS` de `1000` a `500` y se actualizó el comentario para reflejar el nuevo período: 500 ms encendido y 500 ms apagado, un ciclo completo de 1000 ms (1 Hz).
 
+## Dificultades y soluciones
+
+- **Git no se reconocía en la terminal.** Al principio no estaba instalado. Se instaló Git for Windows; como la terminal de VS Code aún no encontraba `git`, se recargó VS Code y se invocó Git con su ruta completa: `& 'C:\Program Files\Git\cmd\git.exe' ...`.
+- **Error de sintaxis en PowerShell al ejecutar Git.** Al escribir una ruta entre comillas faltaba el operador de llamada `&`. Se corrigió poniendo `&` al inicio de la línea.
+- **El push al repositorio del docente devolvió HTTP 403.** Que el repositorio sea público permite clonarlo, pero no concede permiso para subir cambios. Se creó un fork personal y se publicó allí la rama; `origin` siguió apuntando al repositorio del docente y `fork` a la copia personal.
+- **El remoto `fork` ya existía.** Al intentar agregarlo de nuevo, Git indicó `remote fork already exists`. Se usó `git remote -v` para confirmar que apuntaba a la copia correcta y se reutilizó ese remoto.
+- **La autenticación de GitHub tomó varios pasos.** Git Credential Manager abrió el navegador para autorizar el acceso; el retorno pasó por una dirección local `127.0.0.1`. Se completó la autorización en GitHub y se continuó desde la terminal. No se guardaron contraseñas, tokens ni códigos de autorización en esta bitácora.
+- **Se confundió GitHub Pages con el repositorio.** Una dirección `github.io` sirve un sitio web y no recibe un push de una rama local. El push se ejecutó desde la terminal de VS Code hacia el remoto `fork`.
+
 ## Verificación
 
 - Se revisó el cambio en `main.c` y `git diff --check` no reportó errores al respetar los finales de línea CRLF del archivo.
