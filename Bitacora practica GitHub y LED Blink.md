@@ -31,10 +31,10 @@ Clonar el proyecto, crear una rama de trabajo, modificar el intervalo del LED Bl
 
 6. Se confirmó que la rama activa es `practica/led-blink-delay`.
 7. El primer intento de publicación en el repositorio de referencia devolvió un error HTTP 403: la cuenta `GustavoGarcia948` no tenía permiso de escritura.
-8. Se creó un fork personal y se agregó como remoto `fork`; el remoto `origin` se conservó apuntando al repositorio de referencia:
+8. Se creó un fork personal. Se comprobó que el remoto `fork` ya estaba configurado y apuntaba al fork; `origin` se conservó apuntando al repositorio de referencia:
 
    ```powershell
-   git remote add fork https://github.com/GustavoGarcia948/SenTecCan.git
+   git remote -v
    ```
 
 9. Se publicó la rama de práctica en el fork:
@@ -61,9 +61,9 @@ Como el docente no especificó un valor, se acordó usar **500 ms por estado**. 
 
 - Se revisó el cambio en `main.c` y `git diff --check` no reportó errores al respetar los finales de línea CRLF del archivo.
 - No se ejecutó una compilación: este entorno no tiene instalados CMake, Ninja ni el Pico SDK.
-- Los commits de la práctica incluyen `5332bd3` (cambio del LED y bitácora), `8fffd2f` (actualización del estado remoto) y `b9903e9` (registro del fork y del push exitoso).
-- El `push` al fork terminó con `branch 'practica/led-blink-delay' set up to track 'fork/practica/led-blink-delay'` y `Everything up-to-date`.
-- Se verificó el remoto `fork`: contiene `practica/led-blink-delay` y la bitácora actualizada en `b9903e9`.
+- Los commits de la práctica incluyen `5332bd3` (cambio del LED y bitácora), `8fffd2f` (actualización del estado remoto), `b9903e9` (registro del fork y del primer push) y `4fa7b45` (actualización final de la bitácora).
+- El push final al fork avanzó la rama desde `b9903e9` hasta `4fa7b45` y configuró el seguimiento de `fork/practica/led-blink-delay`.
+- Se verificó que el remoto `fork` contiene la rama `practica/led-blink-delay` en `4fa7b45`.
 
 ## Pendiente
 
