@@ -7,6 +7,7 @@ Clonar el proyecto, crear una rama de trabajo, modificar el intervalo del LED Bl
 ## Proyecto
 
 - Repositorio de referencia: [eagarciaj/SenTecCAN](https://github.com/eagarciaj/SenTecCAN)
+- Fork personal: [GustavoGarcia948/SenTecCan](https://github.com/GustavoGarcia948/SenTecCan)
 - Rama principal observada: `main`
 - Rama de práctica creada localmente: `practica/led-blink-delay`
 - Archivo del LED: `main.c`
@@ -29,6 +30,18 @@ Clonar el proyecto, crear una rama de trabajo, modificar el intervalo del LED Bl
    ```
 
 6. Se confirmó que la rama activa es `practica/led-blink-delay`.
+7. El primer intento de publicación en el repositorio de referencia devolvió un error HTTP 403: la cuenta `GustavoGarcia948` no tenía permiso de escritura.
+8. Se creó un fork personal y se agregó como remoto `fork`; el remoto `origin` se conservó apuntando al repositorio de referencia:
+
+   ```powershell
+   git remote add fork https://github.com/GustavoGarcia948/SenTecCan.git
+   ```
+
+9. Se publicó la rama de práctica en el fork:
+
+   ```powershell
+   git push -u fork practica/led-blink-delay
+   ```
 
 ## Estado inicial del LED
 
@@ -42,14 +55,14 @@ Como el docente no especificó un valor, se acordó usar **500 ms por estado**. 
 
 - Se revisó el cambio en `main.c` y `git diff --check` no reportó errores al respetar los finales de línea CRLF del archivo.
 - No se ejecutó una compilación: este entorno no tiene instalados CMake, Ninja ni el Pico SDK.
-- Se creó el commit local `5332bd3` en la rama `practica/led-blink-delay`.
-- La comprobación remota del 2026-12-09 confirmó que la rama todavía no aparece en `origin` y el usuario confirmó que pudo publicar desde VS Code, por lo que se debe repetir la verificación si el remoto no se actualiza.
+- Los commits de la práctica incluyen `5332bd3` (cambio del LED y bitácora) y `8fffd2f` (actualización de la bitácora).
+- El `push` al fork terminó con `branch 'practica/led-blink-delay' set up to track 'fork/practica/led-blink-delay'` y `Everything up-to-date`.
+- Se verificó el remoto `fork`: contiene `practica/led-blink-delay` en el commit `8fffd2f`.
 
 ## Pendiente
 
 - Compilar desde el entorno configurado para Raspberry Pi Pico y, si está disponible, probar el parpadeo en la placa.
-- Revisar el resultado y completar esta bitácora con las evidencias.
-- Confirmar que GitHub muestra la rama `practica/led-blink-delay` y el commit `5332bd3`.
-- Mantener o entregar la rama según las instrucciones del docente.
+- La rama está publicada en el fork personal; no se pudo publicar en el repositorio de referencia porque GitHub devolvió 403 por permisos.
+- Regresar a `main` al completar la actividad.
 
-> Al realizar esta comprobación remota, la rama todavía no aparecía en GitHub. La publicación debe verificarse directamente en el sitio o repitiendo el `push`.
+> La rama publicada está en el fork personal; el repositorio original del docente no fue modificado.
