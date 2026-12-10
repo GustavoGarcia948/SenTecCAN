@@ -61,9 +61,9 @@ Como el docente no especificó un valor, se acordó usar **500 ms por estado**. 
 
 - Se revisó el cambio en `main.c` y `git diff --check` no reportó errores al respetar los finales de línea CRLF del archivo.
 - No se ejecutó una compilación: este entorno no tiene instalados CMake, Ninja ni el Pico SDK.
-- Los commits de la práctica incluyen `5332bd3` (cambio del LED y bitácora), `8fffd2f` (actualización del estado remoto), `b9903e9` (registro del fork y del primer push) y `4fa7b45` (actualización final de la bitácora).
-- El push final al fork avanzó la rama desde `b9903e9` hasta `4fa7b45` y configuró el seguimiento de `fork/practica/led-blink-delay`.
-- Se verificó que el remoto `fork` contiene la rama `practica/led-blink-delay` en `4fa7b45`.
+- Se crearon commits para el cambio de código y las actualizaciones de esta bitácora.
+- El push final al fork terminó correctamente y configuró el seguimiento de `fork/practica/led-blink-delay`.
+- Se comprobó con `git ls-remote --heads fork practica/led-blink-delay` que la rama está publicada en el fork.
 
 ## Pendiente
 
